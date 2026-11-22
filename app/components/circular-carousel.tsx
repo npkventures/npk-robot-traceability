@@ -1,4 +1,5 @@
 'use client';
+import LinkArrow from './link-arrow';
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -60,7 +61,7 @@ export function CircularCarousel({ items }: { items: CarouselItem[] }) {
         <div role="group" aria-label="Choose capability">{items.map((item, index) => <button key={item.id} type="button" aria-label={`Show ${item.title}`} aria-current={index === active ? 'true' : undefined} onClick={() => go(index)}><span /></button>)}</div>
         <button type="button" onClick={() => go(active + 1)} aria-label="Next capability">→</button>
       </div>
-      <div className="t-offering-detail" aria-live="polite" aria-atomic="true"><p className="t-eyebrow">{items[active].tag}</p><h3>{items[active].title}</h3><p>{items[active].description}</p><Link href={items[active].href}>Explore {items[active].title.toLowerCase()} <span aria-hidden="true">↗</span></Link></div>
+      <div className="t-offering-detail" aria-live="polite" aria-atomic="true"><p className="t-eyebrow">{items[active].tag}</p><h3>{items[active].title}</h3><p>{items[active].description}</p><Link href={items[active].href}>Explore {items[active].title.toLowerCase()} <span aria-hidden="true"><LinkArrow /></span></Link></div>
     </div>
     <div className="t-offerings-fallback">{items.map(item => <article key={item.id}><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href}>Explore {item.title.toLowerCase()}</Link></article>)}</div>
   </div>;

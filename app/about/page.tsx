@@ -1,3 +1,4 @@
+import LinkArrow from '../components/link-arrow';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MarketingShell, PageIntro } from '../marketing-shell';
@@ -17,7 +18,7 @@ export default function AboutPage() {
       <nav className="m-about-nav" aria-label="About sections">
         <a className="m-text-link" href="#mission">Our mission</a>
         <a className="m-text-link" href="#goal">Our goal</a>
-        <a className="m-text-link" href="#founders">Contact the founders <span aria-hidden="true">↗</span></a>
+        <a className="m-text-link" href="#founders">Contact the founders <span aria-hidden="true"><LinkArrow /></span></a>
       </nav>
       <section className="m-split" id="mission" aria-labelledby="mission-title">
         <div><p className="m-kicker">01 / WHY WE EXIST</p><h2 id="mission-title">Our mission</h2></div>
@@ -30,12 +31,12 @@ export default function AboutPage() {
       <section className="m-split" id="founders" aria-labelledby="founders-title">
         <div><p className="m-kicker">03 / LET’S TALK</p><h2 id="founders-title">Contact the founders</h2><p>Tav is founder-led. Talk directly with us about your team, your testing workflow, or a recent regression.</p></div>
         <div>{config.contactUrl ? <>
-          <a className="m-button" href={config.contactUrl}>Email the founders <span aria-hidden="true">↗</span></a>
+          <a className="m-button" href={config.contactUrl}>Email the founders <span aria-hidden="true"><LinkArrow /></span></a>
           <p className="m-small">Opens your email app or configured contact service. Nothing is sent automatically.</p>
           {config.contactUrl.startsWith('mailto:') && <div className="m-contact-addresses">{config.contactUrl.slice(7).split(',').map(email => <a key={email} href={'mailto:' + email}>{email}</a>)}</div>}
         </> : <p>Founder contact is not configured. This preview cannot accept inquiries.</p>}
           <p>A short, sanitized description is enough. Please keep credentials, code, private robot records, weights, datasets, and recordings out of your message.</p>
-          <Link className="m-text-link" href="/security/">Security &amp; data handling <span aria-hidden="true">↗</span></Link>
+          <Link className="m-text-link" href="/security/">Security &amp; data handling <span aria-hidden="true"><LinkArrow /></span></Link>
         </div>
       </section>
     </div>

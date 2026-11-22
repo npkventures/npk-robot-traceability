@@ -1696,3 +1696,7 @@ State: implemented and locally type-checked, not customer-validated or deployed.
 Final handoff check: staged CRLF-aware whitespace check passed. Attempted local Chrome rendering timed out after 60 seconds while Next compiled the homepage on a slow filesystem; no fresh visual verification is claimed. This does not replace the prior recorded browser acceptance.
 
 Publication outcome: the first Git push stalled in Git Credential Manager and was stopped; the connected GitHub integration rejected create-tree with HTTP 403. A subsequent noninteractive Git retry nevertheless succeeded using available credentials, advancing CNess-edits from d7236f5 to aa30eac05a845e1d3e77dda1361d78bef00b04c4. Its reviewed tree is a056659afdd30fe8ba14a3030607192126dad5db. The intermediate blocker record was superseded by this successful result. No force push, main merge, deployment or live migration occurred. Final documentation correction is included in the branch handoff; verify the final remote head after that push. Separate read-only review of this outcome correction: No findings.
+
+## 2026-11-21 - Product entry and mobile link preview
+
+Prepared the combined Next.js beta as the root Vercel build, restored hero and menu booking links, and replaced diagonal Unicode link arrows with a shared monochrome SVG. The preview retains the existing account form and organization access checks. The approved Clerk migration is pending host CLI authentication. Production deployment, real sign-in and customer hosting remain unverified.

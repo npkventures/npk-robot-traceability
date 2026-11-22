@@ -25,6 +25,8 @@ The invitation lives in the URL fragment, which is not sent in HTTP requests. Th
 
 ## Run and deploy the combined site
 
+For Vercel, use the exact project-root and build settings in [Vercel deployment](vercel-deployment.md). Importing the repository root with default settings builds the static preview and leaves sign-in without an API server.
+
 Use `npm run dev` (or `npm run dev:beta`) locally at `http://127.0.0.1:3002`. For a production build, use `npm run build:beta` and `npm run start:beta` behind the selected HTTPS host. The server imports shared source from the repository root, so the deployment must include the repository, its root dependencies and `beta/`; uploading only `beta/` or `out/` is insufficient. Keep secrets in server configuration, not public assets.
 
 Set `BETA_ORIGIN` to the exact origin used by the browser, with no path or trailing slash. Set `SITE_URL` to the same final public HTTPS origin for marketing metadata. Configure the existing private-server keys and feature flags as described in [private-beta.md](private-beta.md), preserving its activation gates. Public `CONTACT_URL` defaults to the founder-supplied email recipients. Book a demo defaults to `https://cal.com/npk-cnesstkcp/15min`; optional `SCHEDULING_URL` overrides this, while an explicitly empty value restores the email fallback. Public settings require rebuilding. Cal.com availability and confirmation delivery require separate acceptance; the link grants no product access.

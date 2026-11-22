@@ -1,4 +1,5 @@
 'use client';
+import LinkArrow from './link-arrow';
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import './CardNav.css';
@@ -501,8 +502,8 @@ const CardNav = ({
                         },
                         <>
                           <span className={ARROW} aria-hidden="true">
-                            <span className={ARROW_OUT}>↗</span>
-                            <span className={ARROW_IN}>↗</span>
+                            <span className={ARROW_OUT}><LinkArrow /></span>
+                            <span className={ARROW_IN}><LinkArrow /></span>
                           </span>
                           {link.label}
                         </>

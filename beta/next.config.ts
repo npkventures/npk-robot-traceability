@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 import path from 'node:path';
 const config: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingRoot: path.resolve(__dirname, '..'),
   env: {
     TAVRIK_UNIFIED_SITE: 'true',
     // Public founder addresses already supplied for the marketing website.
