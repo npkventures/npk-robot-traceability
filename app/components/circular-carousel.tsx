@@ -57,9 +57,9 @@ export function CircularCarousel({ items }: { items: CarouselItem[] }) {
         <span className="t-wheel-count" aria-hidden="true">{String(active + 1).padStart(2, '0')} <small>/ {String(count).padStart(2, '0')}</small></span>
       </div>
       <div className="t-wheel-controls">
-        <button type="button" onClick={() => go(active - 1)} aria-label="Previous capability">←</button>
+        <button type="button" onClick={() => go(active - 1)} aria-label="Previous capability"><LinkArrow direction="left" /></button>
         <div role="group" aria-label="Choose capability">{items.map((item, index) => <button key={item.id} type="button" aria-label={`Show ${item.title}`} aria-current={index === active ? 'true' : undefined} onClick={() => go(index)}><span /></button>)}</div>
-        <button type="button" onClick={() => go(active + 1)} aria-label="Next capability">→</button>
+        <button type="button" onClick={() => go(active + 1)} aria-label="Next capability"><LinkArrow direction="right" /></button>
       </div>
       <div className="t-offering-detail" aria-live="polite" aria-atomic="true"><p className="t-eyebrow">{items[active].tag}</p><h3>{items[active].title}</h3><p>{items[active].description}</p><Link href={items[active].href}>Explore {items[active].title.toLowerCase()} <span aria-hidden="true"><LinkArrow /></span></Link></div>
     </div>
