@@ -10,14 +10,14 @@ export type BrowserCapture = {
   field: { id: string; component: string; name: string; value: string };
 };
 
-export function addBrowserCapture(bundle: Bundle, raw: string, robotId: string, recordedAt: string): { bundle: Bundle; snapshotId: string; duplicate: boolean } {
+export function addBrowserCapture(bundle: Bundle, raw: string, robotId: string, recordedAt: string, manual = false): { bundle: Bundle; snapshotId: string; duplicate: boolean } {
   validateBundle(bundle);
   const capture = parseCapture(raw) as BrowserCapture;
   if (bundle.synthetic !== (capture.reality === 'synthetic')) throw new Error('Chrome capture: synthetic and real records must stay in separate workspaces.');
   if (!bundle.records.robots.some(robot => robot.id === robotId)) throw new Error('Chrome capture: select a robot first.');
   const snapshotId = `browser-${capture.id}`;
   const fieldId = `browser.${capture.field.id}`;
-  const provenance = { source: `Tav Chrome capture: ${capture.source.title}`, author: capture.author,
+  const provenance = { source: `${manual ? 'Manual page reference' : 'Tav Chrome capture'}: ${capture.source.title}`, author: capture.author,
     observedAt: capture.source.observedAt, recordedAt, evidence: capture.source.url,
     method: 'Engineer-entered browser metadata; page reference only; physical state unverified', available: false };
   const existing = bundle.records.snapshots.find(snapshot => snapshot.id === snapshotId && snapshot.revision === 1);

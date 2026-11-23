@@ -87,3 +87,10 @@ body:has(.local-app) .skip-link:focus{background:#fff;color:var(--ink)}
 .local-run[open]>summary{margin-bottom:12px}
 .local-panel h2{margin-top:0}
 .local-app[data-demo=true] .local-footer{margin-top:12px}
+
+.demo-outcomes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; margin:16px 0 24px; }
+.demo-outcomes > div { background:var(--surface); border:1px solid var(--control); border-radius:8px; padding:16px; }
+.demo-outcomes small,.demo-outcomes strong { display:block; }
+.demo-outcomes small { color:var(--muted); margin-bottom:6px; }
+.demo-outcomes strong { font-size:clamp(18px,2vw,24px); }
+.demo-return { margin-bottom:20px; }

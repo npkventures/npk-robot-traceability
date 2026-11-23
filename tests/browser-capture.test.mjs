@@ -71,10 +71,10 @@ test('duplicate capture is idempotent but reassigned, altered and mixed-reality 
   assert.throws(() => addBrowserCapture(first.bundle, JSON.stringify(renamed), 'arm', recordedAt), /saved mapping differs/);
 });
 
-test('distribution matches reviewed source and requests only temporary tab and download permissions', () => {
+test('distribution matches reviewed source and requests only temporary tab and clipboard-write permissions', () => {
   const manifest = JSON.parse(readFileSync('extensions/chrome/manifest.json', 'utf8'));
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ['activeTab', 'downloads']);
+  assert.deepEqual(manifest.permissions, ['activeTab', 'clipboardWrite']);
   for (const key of ['host_permissions', 'content_scripts', 'background', 'externally_connectable', 'web_accessible_resources']) assert.equal(manifest[key], undefined);
   assert.match(manifest.content_security_policy.extension_pages, /connect-src 'none'/);
   execFileSync(process.execPath, ['scripts/package-extension.mjs', '--check']);

@@ -13,11 +13,18 @@ test('shared synthetic demo compares exact records and preserves uncertainty',as
  await expect(page.getByText('6 recorded changes',{exact:true})).toBeVisible();
  await expect(page.getByRole('region',{name:'Run comparison',exact:true}).getByRole('cell',{name:'Unknown',exact:true})).toBeVisible();
  await expect(page.getByText('Successful test setup: snap-042 · revision 1')).toBeVisible();
+ await expect(page.getByText('10 of 10 successful picks',{exact:true})).toBeVisible();
+ await expect(page.getByText('4 of 10 successful picks',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/Robot 01/}).click();
+ await expect(baseline).toHaveValue('run-042');
  await baseline.selectOption('run-044');
  await expect(page.getByText('The baseline does not precede the selected run.').first()).toBeVisible();
  await page.getByRole('button',{name:/Robot 03/}).click();
  await expect(page.getByRole('combobox',{name:'Compare with a successful test',exact:true})).toHaveCount(0);
  await expect(page.locator('input[type=file]')).toHaveCount(0);
+ await page.getByRole('button',{name:'Return to the picking example'}).click();
+ await expect(baseline).toHaveValue('run-042');
+ await expect(page.getByRole('heading',{name:'Compare tests'})).toBeFocused();
 });
 for(const width of [320,390,768,1440])test(`shared demo accessibility at ${width}px`,async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));

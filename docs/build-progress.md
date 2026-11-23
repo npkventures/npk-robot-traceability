@@ -1700,3 +1700,10 @@ Publication outcome: the first Git push stalled in Git Credential Manager and wa
 ## 2026-11-21 - Product entry and mobile link preview
 
 Prepared the combined Next.js beta as the root Vercel build, restored hero and menu booking links, and replaced diagonal Unicode link arrows with a shared monochrome SVG. The preview retains the existing account form and organization access checks. The approved Clerk migration is pending host CLI authentication. Production deployment, real sign-in and customer hosting remain unverified.
+
+
+## 2026-11-22 - Release integration, picking demo and browser capture
+
+Release base 4b158a6 includes main and both founder branches. The demo now shows the before/after pick outcomes, preserves selection on repeated robot clicks, and returns to its starting pair. Updated the walkthrough, shared workspace, styles and browser checks. The extensions page now offers a working synthetic preview and a workspace flow for entering links without installation. Chrome 0.2 copies approved metadata. The workspace accepts pasted captures and older files and requires per-robot review. Both packaged archives match source.
+
+Verification: combined production build and TypeScript passed, 59 core and 139 backend tests passed, and the demo browser checks passed at 320, 390, 768 and 1440 px. Account-to-demo navigation passed. The extension landing preview, accessibility and import-to-exact-test-draft checks passed. Installed popup review and real clipboard paste passed with supplied active-tab metadata. Chromium automation could not reliably open the native toolbar popup. Separate final defect review after correcting presentation text and browser checks: No findings. No customer comprehension, Chrome Web Store publication or live authentication verification. Next: confirm deployment of this release on usetav.dev and check the pinned toolbar action in ordinary Chrome.

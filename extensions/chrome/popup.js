@@ -20,6 +20,8 @@ try {
 
 element('capture-form').addEventListener('input', () => {
   element('approved').checked = false;
+  element('workspace').hidden = true;
+  element('status').textContent = 'Review the updated reference before copying.';
   captureId = crypto.randomUUID();
 });
 // Checkbox changes must not reset their own approval.
@@ -29,20 +31,20 @@ element('capture-form').addEventListener('submit', async event => {
   event.preventDefault();
   element('error').textContent = '';
   if (!element('approved').checked || !observedAt) return;
-  let url;
+
   element('fields').disabled = true;
   try {
     const capture = validateCapture({ format: 'tav-browser-capture', version: 1, id: captureId,
       reality: element('reality').value, author: element('author').value.trim(),
       source: { url: element('url').value.trim(), title: element('title').value.trim(), observedAt },
       field: { id: element('field-id').value.trim(), component: element('component').value.trim(), name: element('name').value.trim(), value: element('value').value.trim() } });
-    url = URL.createObjectURL(new Blob([JSON.stringify(capture, null, 2)], { type: 'application/json' }));
-    await chrome.downloads.download({ url, filename: `tav-browser-${capture.id}.json`, saveAs: true, conflictAction: 'uniquify' });
-    element('status').textContent = 'Download requested. Verify it saved, then use Import Chrome capture in Tav. Nothing was uploaded.';
+    await navigator.clipboard.writeText(JSON.stringify(capture));
+    element('workspace').hidden = false;
+    element('status').textContent = 'Copied. In Tav, select your robot and paste under Add a page reference > From Chrome extension.';
   } catch (error) {
-    report(error instanceof Error && error.message.startsWith('Chrome capture:') ? error.message : 'The download could not start. Keep this popup open and try again.');
+    report(error instanceof Error && error.message.startsWith('Chrome capture:') ? error.message : 'Chrome could not copy this capture. Keep the popup focused and try again.');
   } finally {
     element('fields').disabled = false;
-    if (url) setTimeout(() => URL.revokeObjectURL(url), 60000);
+
   }
 });

@@ -4,8 +4,8 @@
 <body>
   <header><strong>Tav ↗</strong><span>CHROME CAPTURE</span></header>
   <main>
-    <h1>Keep the reference.</h1>
-    <p>Record a component version from the page you’re viewing. Review it, then import the capture into Tav.</p>
+    <h1>Capture a reference</h1>
+    <p>Record a component version from the page you’re viewing. Copy the reviewed reference to your Tav workspace.</p>
     <p id="status" role="status">Reading this tab’s reference…</p>
     <form id="capture-form">
       <fieldset id="fields" disabled>
@@ -22,11 +22,12 @@
         <label>Your name<input id="author" required maxlength="120" autocomplete="off"></label>
         <label>Record type<select id="reality" required><option value="">Choose a record type</option><option value="real">Real metadata</option><option value="synthetic">Synthetic example</option></select></label>
         <label class="check"><input id="approved" type="checkbox" required>I reviewed every field. This contains approved metadata only—no secrets, source code or raw data.</label>
-        <button type="submit">Download approved capture</button>
+        <button type="submit">Copy approved capture</button>
       </fieldset>
     </form>
+    <a id="workspace" hidden href="https://usetav.dev/app/" target="_blank" rel="noopener noreferrer">Open Tav workspace</a>
     <p id="error" role="alert" tabindex="-1"></p>
-    <details><summary>How to use it in Tav</summary><ol><li>Keep the downloaded JSON outside the project repository.</li><li>In Tav, select a robot and open <strong>Import Chrome capture</strong>.</li><li>Review and add the snapshot. Export your local workspace, or save your organization draft.</li></ol></details>
+    <details><summary>How to use it in Tav</summary><ol><li>Copy the approved capture.</li><li>In Tav, select a robot and open <strong>Add a page reference &gt; From Chrome extension</strong>.</li><li>Paste, review and add the snapshot. Export your local workspace, or save your organization draft.</li></ol></details>
     <p class="footnote">Local capture only. No background browsing, page-body collection or automatic uploads. Closing this popup discards the draft. A page reference does not verify physical hardware or establish a failure’s cause.</p>
   </main>
   <script type="module" src="popup.js"></script>

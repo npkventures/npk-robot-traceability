@@ -1,22 +1,26 @@
 import { test, expect, chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
 
-test('installed MV3 action captures two unrelated sites with temporary permission and produces approved local JSON', async () => {
-  const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, acceptDownloads: true, args: ['--enable-unsafe-extension-debugging'] });
+
+test('installed popup reviews supplied tab metadata and copies only approved fields', async ({}, testInfo) => {
+  const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: testInfo.project.use.headless ?? true, ignoreDefaultArgs: ['--disable-extensions'], args: ['--enable-unsafe-extension-debugging', `--disable-extensions-except=${resolve('extensions/chrome')}`, `--load-extension=${resolve('extensions/chrome')}`] });
   try {
-    const site = await context.newPage();
-    const client = await context.newCDPSession(site);
-    const { id } = await client.send('Extensions.loadUnpacked', { path: resolve('extensions/chrome') });
-    await site.route('https://*.example.invalid/**', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Synthetic revision page</title><h1>Version C18</h1><input type="password" value="never-capture-this">' }));
+    const browserClient = await context.browser()!.newBrowserCDPSession();
+    const { id } = await browserClient.send('Extensions.loadUnpacked', { path: resolve('extensions/chrome') });
+    async function openPopup(url: string) {
+      const popup = await context.newPage();
+      // Supply the active-tab result while exercising the packaged UI and browser clipboard.
+      await popup.addInitScript(tabUrl => {
+        Object.defineProperty((globalThis as any).chrome.tabs, 'query', {
+          value: async () => [{url: tabUrl, title: 'Synthetic revision page'}]
+        });
+      }, url);
+      await popup.goto(`chrome-extension://${id}/popup.html`);
+      return popup;
+    }
     for (const host of ['cad', 'issue-tracker']) {
-      await site.goto(`https://${host}.example.invalid/revision?secret=omit-this#private-fragment`);
-      await site.bringToFront();
-      const { targetInfo } = await client.send('Target.getTargetInfo');
-      const popupPromise = context.waitForEvent('page');
-      await client.send('Extensions.triggerAction', { id, targetId: targetInfo.targetId });
-      const popup = await popupPromise;
+      const popup = await openPopup(`https://${host}.example.invalid/revision?secret=omit-this#private-fragment`);
       await expect(popup.getByLabel('Page reference', { exact: true })).toHaveValue(`https://${host}.example.invalid/revision`);
       await expect(popup.getByLabel('Page label')).toHaveValue('Synthetic revision page');
       await popup.getByLabel('Component', { exact: true }).fill('Camera');
@@ -31,22 +35,23 @@ test('installed MV3 action captures two unrelated sites with temporary permissio
       await popup.getByRole('checkbox').check();
       expect((await new AxeBuilder({ page: popup }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
       await popup.screenshot({ path: `test-results/extension-browser/popup-${host}.png`, fullPage: true });
-      const pending = popup.waitForEvent('download');
-      await popup.getByRole('button', { name: 'Download approved capture' }).click();
-      const download = await pending;
-      const raw = readFileSync((await download.path())!, 'utf8'), capture = JSON.parse(raw);
+      await popup.getByRole('button', { name: 'Copy approved capture' }).click();
+      await expect(popup.getByRole('status')).toContainText('Copied.');
+      const destination = await context.newPage();
+      await destination.setContent('<textarea aria-label="Paste destination"></textarea>');
+      const paste = destination.getByRole('textbox');
+      await paste.focus();
+      await paste.press('ControlOrMeta+v');
+      const raw = await paste.inputValue(), capture = JSON.parse(raw);
+      await destination.close();
       expect(capture.field.value).toBe('C19');
       expect(capture.source.url).toBe(`https://${host}.example.invalid/revision`);
       expect(raw).not.toMatch(/omit-this|private-fragment|never-capture-this/);
-      await expect(popup.getByRole('status')).toContainText('Download requested');
+
       await popup.close();
     }
-    await site.goto('chrome://version');
-    const { targetInfo } = await client.send('Target.getTargetInfo');
-    const popupPromise = context.waitForEvent('page');
-    await client.send('Extensions.triggerAction', { id, targetId: targetInfo.targetId });
-    const popup = await popupPromise;
+    const popup = await openPopup('chrome://version');
     await expect(popup.getByRole('alert')).toContainText('not supported');
-    await expect(popup.getByRole('button', { name: 'Download approved capture' })).toBeDisabled();
+    await expect(popup.getByRole('button', { name: 'Copy approved capture' })).toBeDisabled();
   } finally { await context.close(); }
 });
